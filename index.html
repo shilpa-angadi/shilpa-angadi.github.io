@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shilpa Angadi portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: ruled notebook page; the lab panels are always dark, like screens set into paper. */
+:root{--bg:#f4fbf9;--ink:#0f2038;--mute:#52667f;--line:#d6e6e3;--card:#fcfffe;--accent:#1d4ed8;--gold:#0f766e;--accent-ink:#fff;--cool:#1d4ed8;
+--lab:#eef7fb;--lab2:#ffffff;--labline:#c9e0ea;--labink:#0f2038;--labmute:#52667f;--coral:#2563eb;--blue:#3b82f6;
+--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-.02em;line-height:1.05}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 20% 25%,rgba(37,99,235,.13),transparent 70%),radial-gradient(35% 30% at 80% 20%,rgba(16,185,129,.15),transparent 70%),radial-gradient(40% 35% at 65% 80%,rgba(14,165,233,.1),transparent 70%);animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-3%,-2%,0) scale(1)}to{transform:translate3d(3%,3%,0) scale(1.08)}}
+#prog{position:fixed;left:0;top:0;height:3px;width:0;background:linear-gradient(90deg,#2563eb,#10b981);z-index:100;pointer-events:none}
+.rv{opacity:0;transform:translateY(28px) scale(.985);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.head{position:relative}.head::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:linear-gradient(90deg,#2563eb,#10b981);transition:width 1s .2s cubic-bezier(.2,.8,.2,1)}
+.head.in::after,.head:not(.rv)::after{width:90px}
+.chip{transition:transform .15s,background .2s,border-color .2s}.chip:hover{transform:translateY(-2px) scale(1.04)}.chip:active{transform:scale(.96)}
+.btn{transition:transform .15s,box-shadow .2s}.btn:hover{box-shadow:0 8px 20px rgba(29,78,216,.25)}
+#spk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+.fcard,.card{will-change:transform}
+</style>
+<style>
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;border-bottom:1px solid var(--line);font:500 13px var(--mono)}
+.top nav{display:flex;gap:18px;flex-wrap:wrap}
+.top a{text-decoration:none;color:var(--mute)}.top a:hover{color:var(--accent)}
+.logo{color:var(--ink)!important}
+</style>
+<header class="wrap top">
+  <a class="logo" href="#top">shilpa_angadi</a>
+  <nav><a href="#projects">projects</a><a href="#evals">evals</a><a href="#embed">embeddings</a><a href="#nn">neural net</a><a href="#descent">optimizers</a><a href="#attn">attention</a><a href="#pipeline">RAG</a><a href="#work">experience</a><a href="#contact">contact</a></nav>
+</header>
+
+<style>
+.cityhero{position:relative;height:min(88vh,740px);min-height:540px;background:var(--lab);overflow:hidden;border-bottom:1px solid var(--labline)}
+.cityhero canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,247,251,.94) 0%,rgba(238,247,251,.6) 42%,rgba(238,247,251,0) 70%);pointer-events:none}
+.ov{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;display:flex;align-items:center}
+.ov .in{max-width:1080px;width:100%;margin:0 auto;padding:0 20px}
+.ov .txt{max-width:560px;color:var(--labink)}
+.eyebrow{font:500 13px var(--mono);color:var(--gold);margin:0 0 18px}
+.ov h1{font-size:clamp(38px,6vw,74px)}
+.ov h1 em{font-style:normal;background:linear-gradient(90deg,#2563eb,#10b981);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--labmute);font-size:19px;margin:20px 0 24px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;pointer-events:auto}
+.btn{display:inline-block;padding:12px 20px;border-radius:6px;font:500 14px var(--mono);text-decoration:none;border:1px solid var(--labink);color:var(--labink)}
+.btn.main{background:var(--coral);border-color:var(--coral);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.legend{position:absolute;left:0;right:0;bottom:14px;pointer-events:none}
+.legend .in{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;gap:16px;flex-wrap:wrap;font:400 12px var(--mono);color:var(--labmute)}
+#tip{position:absolute;pointer-events:none;background:rgba(255,255,255,.96);border:1px solid var(--labline);color:var(--labink);padding:8px 12px;border-radius:8px;font:500 13px var(--mono);opacity:0;transform:translate(-50%,-130%);transition:opacity .15s;white-space:nowrap}
+#tip small{display:block;color:var(--labmute);font-weight:400}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:32px;border-top:1px solid var(--line)}
+.nums div{padding:18px 16px 18px 0;border-right:1px solid var(--line);margin-right:16px}
+.nums div:last-child{border-right:0}
+.nums b{display:block;font:700 40px var(--display);letter-spacing:-.02em}
+.nums span{font:400 13px var(--mono);color:var(--mute)}
+@media (max-width:760px){.shade{background:linear-gradient(180deg,rgba(238,247,251,.94) 0%,rgba(238,247,251,.5) 65%,rgba(238,247,251,0) 100%)}.ov{align-items:flex-start;padding-top:36px}}
+</style>
+<section class="cityhero" id="top">
+  <div id="city" style="position:absolute;inset:0"></div>
+  <div class="shade"></div>
+  <div class="ov"><div class="in"><div class="txt">
+    <p class="eyebrow">Full-stack AI / LLM engineer · India · remote only · open to contract work</p>
+    <h1>I build LLM systems that run in <em>production</em>.</h1>
+    <p class="lede">Retrieval pipelines, agents and forecasting models, shipped behind real apps. Behind this headline is my skill city: every tower is a skill, and its height shows years of use. Each district is one part of the stack. Hover a tower to read it.</p>
+    <div class="cta"><a class="btn main" href="https://github.com/shilpa-angadi">GitHub: shilpa-angadi</a><a class="btn" href="#projects">See the projects</a></div>
+  </div></div></div>
+  <div class="legend"><div class="in" id="clegend"></div></div>
+  <div id="tip"></div>
+</section>
+<main class="wrap">
+  <div class="nums">
+    <div><b>12</b><span>years in data and ML</span></div>
+    <div><b>4</b><span>years building with LLMs</span></div>
+    <div><b>8</b><span>engineers I lead</span></div>
+    <div><b>7</b><span>apps on one shared frontend system</span></div>
+  </div>
+</main>
+
+<style>
+section.s{padding:72px 0 8px}
+.head{display:flex;gap:16px;align-items:baseline;border-top:1px solid var(--line);padding-top:20px;margin-bottom:14px}
+.head .k{font:500 13px var(--mono);color:var(--gold);min-width:34px}
+.head h2{font-size:clamp(28px,4.5vw,44px)}
+.sub{color:var(--mute);max-width:64ch;margin:0 0 24px 50px}
+@media (max-width:600px){.sub{margin-left:0}}
+.lab{background:var(--lab);color:var(--labink);border:1px solid var(--labline);border-radius:14px;overflow:hidden}
+.lab p{margin:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-bottom:1px solid var(--labline);align-items:center}
+.chip{font:500 12px var(--mono);padding:7px 12px;border-radius:999px;border:1px solid var(--labline);background:transparent;color:var(--labink);cursor:pointer}
+.chip:hover{border-color:var(--coral)}
+.chip.on{background:var(--coral);border-color:var(--coral);color:#fff}
+.note{font:400 12px var(--mono);color:var(--labmute);padding:10px 12px;border-top:1px solid var(--labline)}
+.host3d{position:relative;height:480px;touch-action:pan-y}
+.host3d canvas{display:block;width:100%;height:100%;cursor:grab}
+.nogl{padding:40px;color:var(--labmute);font:400 14px var(--mono)}
+@media (max-width:600px){.host3d{height:360px}}
+</style>
+
+<style>
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .2s,opacity .7s}
+.fcard:hover{transform:translateY(-3px);border-color:var(--accent)}
+.fcard code{font:500 12px var(--mono);color:var(--accent)}
+.fcard h3{font-size:22px}
+.fcard p{margin:0;color:var(--mute);font-size:16px;flex:1}
+.fcard .tg{display:flex;flex-wrap:wrap;gap:6px}
+.fcard .tg span{font:500 11px var(--mono);padding:4px 9px;border:1px solid var(--line);border-radius:999px;color:var(--mute)}
+.fcard a{font:500 13px var(--mono);text-decoration:none;color:var(--accent)}
+.fcard a:hover{text-decoration:underline}
+.egrid{display:grid;grid-template-columns:minmax(0,330px) 1fr}
+.ctrl{padding:16px;display:grid;gap:16px;align-content:start;border-right:1px solid var(--labline)}
+.ctrl label{display:block;font:500 11px var(--mono);color:var(--labmute);margin-bottom:8px}
+.ctrl .row{display:flex;gap:6px;flex-wrap:wrap}
+.ctrl input[type=range]{width:100%;accent-color:var(--coral)}
+.mets{padding:16px;display:grid;gap:14px}
+.met .top{display:flex;justify-content:space-between;font:500 13px var(--mono);margin-bottom:6px}
+.met .top b{font-weight:500}
+.met .tr{position:relative;height:12px;background:var(--lab2);border:1px solid var(--labline);border-radius:6px}
+.met .fi{position:absolute;left:0;top:0;bottom:0;border-radius:6px;transition:width .5s,background .3s}
+.met .lim{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--labink);opacity:.55}
+.met small{display:block;margin-top:5px;font:400 11px var(--mono);color:var(--labmute)}
+.gate{margin:4px 16px 16px;padding:14px 16px;border-radius:10px;border:1px solid var(--labline);background:var(--lab2);display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center}
+.gate .st2{font:700 22px var(--display);padding:6px 14px;border-radius:8px;color:#fff;transition:background .3s}
+.gate ul{list-style:none;margin:0;padding:0;font:400 12px var(--mono);display:grid;gap:3px;color:var(--labink)}
+.gate .msg{grid-column:1/-1;font:400 13px var(--mono);color:var(--labmute)}
+@media(max-width:820px){.egrid{grid-template-columns:1fr}.ctrl{border-right:0;border-bottom:1px solid var(--labline)}.gate{grid-template-columns:1fr}}
+</style>
+<style>
+.fcard{position:relative}.stt{position:absolute;top:16px;right:16px;font:500 11px var(--mono);font-style:normal;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.stt.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.fcard .soon{font:500 12px var(--mono);color:var(--mute)}
+.std,.more{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:var(--card)}
+.std h3,.more h3{font-size:19px;margin:0 0 12px}
+.std ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 28px}
+.std li{color:var(--mute);font-size:16px}.std li b{color:var(--ink)}
+.seeall{font:500 14px var(--mono);color:var(--accent);text-decoration:none}.seeall:hover{text-decoration:underline}
+.mq2{font:400 13px/1.9 var(--mono);color:var(--mute);margin:0 0 10px}
+</style>
+<section class="s wrap" id="projects">
+  <div class="head"><span class="k">01</span><h2>Five flagship projects</h2></div>
+  <p class="sub">I keep a small set of projects deep instead of many shallow ones. Five are featured because depth beats a long list, and there are more on GitHub. The first is shipped. The other four are in build, and I push real work a little at a time, not all at once. Each one is held to the standard below.</p>
+  <div class="fl">
+    <article class="fcard"><em class="stt on">Shipped v1</em><code>agent-ops-platform</code><h3>An agent with a safety net</h3><p>A planner, worker and reviewer for customer operations. A policy graph decides allow, needs approval or deny for every write. A human approval step, a hash-chained audit log, injection and PII guardrails, and a read-only MCP server.</p><div class="tg"><span>LangGraph</span><span>approval step</span><span>audit log</span><span>tracing</span></div><a href="https://github.com/shilpa-angadi/agent-ops-platform">View on GitHub →</a></article>
+    <article class="fcard"><em class="stt ">In build</em><code>rag-eval-lab</code><h3>RAG that is tested, not trusted</h3><p>Answers with citations over a public document set. Starts at a keyword-only baseline, then vectors, hybrid and a reranker, with each step measured. A two-tenant test that must show zero leaks.</p><div class="tg"><span>evals in CI</span><span>baseline first</span><span>citations</span><span>tenant leak test</span></div><span class="soon">Repo goes public when it is released</span></article>
+    <article class="fcard"><em class="stt ">In build</em><code>llm-cost-proxy</code><h3>A cache that knows when it is wrong</h3><p>An OpenAI-compatible proxy with a semantic cache, per-key budgets and a savings view. The point is the measured false-hit rate: how often a cached answer is wrong for the new question.</p><div class="tg"><span>semantic cache</span><span>false-hit rate</span><span>load test</span><span>cost</span></div><span class="soon">Repo goes public when it is released</span></article>
+    <article class="fcard"><em class="stt ">In build</em><code>m5-forecast-explainer</code><h3>Forecasts that explain themselves</h3><p>Demand forecasting on the public M5 retail dataset. A seasonal naive baseline first, then gradient boosting. A plain-language note says why a forecast moved, checked against the model so it claims nothing the numbers do not support.</p><div class="tg"><span>forecasting</span><span>explainability</span><span>public data</span></div><span class="soon">Repo goes public when it is released</span></article>
+    <article class="fcard"><em class="stt ">In build</em><code>fullstack-ai-chat</code><h3>Streaming chat, built like a product</h3><p>Next.js and FastAPI. Streaming replies, sign-in, history in Postgres, provider routing, rate limits and browser tests on desktop and mobile. Measured on time to first token.</p><div class="tg"><span>Next.js</span><span>FastAPI</span><span>e2e tests</span><span>free tiers only</span></div><span class="soon">Repo goes public when it is released</span></article>
+  </div>
+  <div class="std">
+    <h3>The standard every project is held to</h3>
+    <ul>
+      <li><b>Baseline first.</b> The simplest version that works, measured, so every later change shows what it bought.</li>
+      <li><b>Held-out test set.</b> Written before any tuning and never tuned on. Every number names its test set and size.</li>
+      <li><b>Cost and latency.</b> Tokens per request, an estimated cost per 1,000 requests, and p50 and p95 latency.</li>
+      <li><b>Five real failures.</b> What I tried that did not work, the number it got, and what replaced it.</li>
+      <li><b>One command to run.</b> A fresh clone starts with no keys, and CI checks that the README still works.</li>
+      <li><b>Honest demos.</b> They run the real app and say which model was used. Mock output is never passed off as a hosted model.</li>
+    </ul>
+  </div>
+  <div class="more">
+    <h3>More projects</h3>
+    <p class="mq2">rag-api-aws · sales-insights-sql · web-agent-playwright · movielens-recsys · invoice-to-ledger · backtest-reviewer · support-agent · pr-review-bot · ci-fix-agent · voice-booking-agent · lead-research-agent · price-watch · meeting-to-tasks · workflow-builder</p>
+    <p class="sub" style="margin:0 0 12px">Public or synthetic data only. Each one is added to GitHub as soon as it is finished.</p>
+    <p style="margin:0"><a class="seeall" href="https://github.com/shilpa-angadi?tab=repositories">See all repositories on GitHub →</a></p>
+  </div>
+</section>
+
+<section class="s wrap" id="evals">
+  <div class="head"><span class="k">02</span><h2>Every change goes through an eval gate</h2></div>
+  <p class="sub">I never ship a prompt, model or retrieval change on a hunch. Each change runs against a held-out question set, and a gate decides. Try the presets, or move the controls yourself, and watch what the gate catches.</p>
+  <div class="lab">
+    <div class="bar" id="epre"></div>
+    <div class="egrid">
+      <div class="ctrl">
+        <div><label>CHUNK SIZE (tokens)</label><div class="row" id="ec"></div></div>
+        <div><label>CHUNKS RETRIEVED: <span id="ekv">12</span></label><input id="ek" type="range" min="3" max="20" value="12" aria-label="Chunks retrieved"></div>
+        <div><label>RERANKER</label><div class="row" id="er"></div></div>
+        <div><label>MODEL</label><div class="row" id="em"></div></div>
+      </div>
+      <div class="mets" id="emets"></div>
+    </div>
+    <div class="gate" id="egate"></div>
+    <p class="note">Numbers here come from a simple simulated model, to show how a gate works. In my projects they come from the held-out set. The rules: accuracy and grounding must not fall below baseline, p95 latency under 3 s, cost under 3x baseline.</p>
+  </div>
+</section>
+
+<section class="s wrap" id="embed">
+  <div class="head"><span class="k">03</span><h2>Semantic search, in 3D</h2></div>
+  <p class="sub">Every dot is a document chunk placed by meaning. Ask a question and the nearest chunks light up. This is what a vector database does, just made visible. Drag to rotate.</p>
+  <div class="lab">
+    <div class="bar" id="embedbar">
+      <input id="eq" type="text" value="demand forecast for next quarter" aria-label="Search query" style="flex:1;min-width:180px;background:var(--lab2);border:1px solid var(--labline);color:var(--labink);padding:8px 12px;border-radius:6px;font:400 14px var(--mono)">
+      <button class="chip" id="eqgo" type="button">search</button>
+    </div>
+    <div class="bar" id="eqchips"></div>
+    <style>.split{display:grid;grid-template-columns:1.6fr 1fr}.res{list-style:none;margin:0;padding:12px;border-left:1px solid var(--labline);font:400 13px var(--mono);display:grid;gap:8px;align-content:start}.res li{display:flex;gap:8px;align-items:baseline}.res i{width:9px;height:9px;border-radius:50%;flex:none}.res b{margin-left:auto;color:var(--labmute);font-weight:400}.res h4{margin:0 0 4px;font:500 12px var(--mono);color:var(--labmute)}@media(max-width:760px){.split{grid-template-columns:1fr}.res{border-left:0;border-top:1px solid var(--labline)}}</style>
+    <div class="split"><div class="host3d" id="embedhost"></div><ul class="res" id="eres"></ul></div>
+    <p class="note">Illustrative: the points and document titles are synthetic, and the query is placed by keyword. A real system uses a trained embedding model.</p>
+  </div>
+</section>
+
+<section class="s wrap" id="nn">
+  <div class="head"><span class="k">04</span><h2>A neural network learning, live</h2></div>
+  <p class="sub">A small network (2 inputs, two layers of 10 neurons) trains in your browser right now. Pick a dataset, then watch it carve the plane. Click the canvas to add your own points and see it adapt.</p>
+  <div class="lab">
+    <div class="bar" id="nnbar"></div>
+    <style>.nnwrap{display:grid;grid-template-columns:minmax(0,460px) 1fr;gap:0}.nnwrap canvas#nncv{width:100%;aspect-ratio:1;display:block;cursor:crosshair;touch-action:manipulation}.stats{padding:16px;display:grid;gap:14px;align-content:start;font:400 13px var(--mono);border-left:1px solid var(--labline)}.stats b{font:700 30px var(--display);display:block;color:var(--labink)}.stats span{color:var(--labmute)}#spark{width:100%;height:60px;background:var(--lab2);border-radius:6px}@media(max-width:760px){.nnwrap{grid-template-columns:1fr}.stats{border-left:0;border-top:1px solid var(--labline)}}</style>
+    <div class="nnwrap">
+      <canvas id="nncv" aria-label="Neural network decision boundary"></canvas>
+      <div class="stats">
+        <div><span>training step</span><b id="nstep">0</b></div>
+        <div><span>loss</span><b id="nloss">-</b></div>
+        <div><span>accuracy</span><b id="nacc">-</b></div>
+        <div><span>loss over time</span><canvas id="spark" width="300" height="60"></canvas></div>
+      </div>
+    </div>
+    <p class="note">Plain JavaScript, no libraries: forward pass, backpropagation and the Adam optimizer, written by hand.</p>
+  </div>
+</section>
+
+<section class="s wrap" id="descent">
+  <div class="head"><span class="k">05</span><h2>Optimizers racing downhill</h2></div>
+  <p class="sub">Training a model means rolling downhill on a loss surface. Click anywhere on the terrain and three optimizers start from that spot. Notice who gets stuck, who overshoots, and who finds the deepest valley.</p>
+  <div class="lab">
+    <div class="bar"><button class="chip" id="dreset" type="button">clear</button><span id="dlegend" style="display:flex;gap:16px;flex-wrap:wrap;font:400 12px var(--mono)"></span></div>
+    <div class="host3d" id="deschost"></div>
+    <p class="note">Click to drop optimizers, drag to rotate. The surface is a made-up function with several valleys. Lower is better.</p>
+  </div>
+</section>
+
+<section class="s wrap" id="attn">
+  <div class="head"><span class="k">06</span><h2>What attention looks at</h2></div>
+  <p class="sub">Transformers decide which words matter to each other. Type a sentence, choose a head, and hover or tap a word on the left to see where it looks.</p>
+  <div class="lab">
+    <div class="bar"><input id="atxt" type="text" value="The supplier delayed the shipment because it ran out of stock" aria-label="Sentence" style="flex:1;min-width:200px;background:var(--lab2);border:1px solid var(--labline);color:var(--labink);padding:8px 12px;border-radius:6px;font:400 14px var(--mono)"></div>
+    <div class="bar" id="abar"></div>
+    <div style="padding:8px 12px 12px"><canvas id="acv" style="width:100%;display:block;touch-action:pan-y"></canvas></div>
+    <p class="note" id="adesc"></p>
+    <p class="note">Illustrative: these are hand-written patterns that mimic what real attention heads learn, not weights from a trained model.</p>
+  </div>
+</section>
+
+<style>
+.pipe{padding:20px}
+.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.st{all:unset;cursor:pointer;box-sizing:border-box;padding:12px 10px;border:1px solid var(--labline);border-radius:8px;font:500 12px var(--mono);color:var(--labmute);display:flex;flex-direction:column;gap:6px;transition:border-color .2s,color .2s,background .2s}
+.st i{font-style:normal;font-size:11px;opacity:.7}
+.st:hover{border-color:var(--labmute)}
+.st.on{border-color:var(--coral);color:var(--labink);background:rgba(37,99,235,.12)}
+.st.done{color:var(--labink)}
+.track{height:3px;background:var(--labline);border-radius:2px;margin:16px 0 18px;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:var(--coral);transition:width .5s}
+.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:24px}
+.detail h3{font-size:26px;margin-bottom:8px}
+.detail p{color:var(--labmute)}
+pre{margin:0;background:var(--lab2);border:1px solid var(--labline);border-radius:8px;padding:14px;font:400 13px/1.55 var(--mono);color:#1e40af;overflow-x:auto;min-height:132px;white-space:pre-wrap}
+.ctl{display:flex;gap:10px;margin-top:16px}
+@media (max-width:760px){.stages{grid-template-columns:repeat(3,1fr)}.detail{grid-template-columns:1fr}}
+</style>
+<section class="s wrap" id="pipeline">
+  <div class="head"><span class="k">07</span><h2>How I build a RAG system</h2></div>
+  <p class="sub">The six stages I put in every retrieval pipeline. Click a stage or let it play. An example, not a client system.</p>
+  <div class="lab pipe">
+    <div class="stages" id="stages" role="tablist" aria-label="RAG pipeline stages"></div>
+    <div class="track"><span id="bar"></span></div>
+    <div class="detail"><div><h3 id="dt"></h3><p id="dd"></p></div><pre id="dc" aria-live="polite"></pre></div>
+    <div class="ctl"><button class="chip" id="play" type="button">pause</button><button class="chip" id="next" type="button">next stage</button></div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{margin:0;color:var(--mute);font-size:16px}
+.card .tag{font:500 11px var(--mono);color:var(--accent);display:block;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font:500 13px var(--mono);padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.rows{display:grid;gap:22px}
+.rows h3{font:500 13px var(--mono);color:var(--mute);margin-bottom:10px;letter-spacing:0}
+</style>
+<section class="s wrap" id="build">
+  <div class="head"><span class="k">08</span><h2>What I build</h2></div>
+  <div class="grid">
+    <article class="card"><span class="tag">RETRIEVAL</span><h3>RAG pipelines</h3><p>Ingestion, chunking, embeddings, hybrid search and reranking over PostgreSQL and vector stores, with answers that cite their sources.</p></article>
+    <article class="card"><span class="tag">AGENTS</span><h3>LLM agents</h3><p>Tool-calling agents and orchestration with guardrails, retries and a trace for every step, so failures are debuggable.</p></article>
+    <article class="card"><span class="tag">FORECASTING</span><h3>Forecasting systems</h3><p>Time-series and demand models in production, with backtests, drift checks and scheduled retraining.</p></article>
+    <article class="card"><span class="tag">VISION &amp; RANKING</span><h3>Computer vision and recommenders</h3><p>Computer vision projects delivered for clients, and recommender and ranking work with graph models.</p></article>
+    <article class="card"><span class="tag">FRONTEND</span><h3>Full-stack apps</h3><p>Next.js, React and TypeScript apps on a shared template with design tokens, built from Figma files, with manager, executive and guest views.</p></article>
+    <article class="card"><span class="tag">EVALUATION</span><h3>Evals and monitoring</h3><p>Test sets, regression checks and cost and latency tracking, so a prompt or model change gets measured before it ships.</p></article>
+  </div>
+</section>
+
+<style>
+.stk{position:relative;list-style:none;margin:0;padding:0 0 0 38px;display:grid;gap:10px}
+.stk::before{content:"";position:absolute;left:13px;top:18px;bottom:18px;width:2px;background:var(--line);border-radius:2px}
+.stk .dot{position:absolute;left:6px;top:0;width:16px;height:16px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(37,99,235,.15);transition:transform .9s cubic-bezier(.45,.05,.25,1)}
+.ly{display:grid;grid-template-columns:34px 220px 1fr;gap:14px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);cursor:pointer;opacity:.78;transition:opacity .5s,border-color .5s,box-shadow .5s,transform .5s}
+.ly .n{font:500 12px var(--mono);color:var(--gold)}
+.ly .lt b{display:block;font:600 17px var(--display);color:var(--ink)}
+.ly .lt em{display:block;font:400 14px var(--body);color:var(--mute);font-style:normal;margin-top:2px}
+.ly .ch{display:flex;flex-wrap:wrap;gap:7px}
+.ly .ch span{font:500 12px var(--mono);padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mute);background:transparent;transition:background .5s,color .5s,border-color .5s,transform .5s}
+.ly.on{opacity:1;border-color:var(--accent);box-shadow:0 10px 28px rgba(37,99,235,.12);transform:translateX(6px)}
+.ly.on .ch span{background:rgba(16,185,129,.14);border-color:rgba(16,185,129,.45);color:var(--ink)}
+.ly.on .ch span:nth-child(odd){background:rgba(37,99,235,.1);border-color:rgba(37,99,235,.35)}
+.ly:hover{opacity:1}
+@media(max-width:720px){.ly{grid-template-columns:28px 1fr}.ly .ch{grid-column:1 / -1}}
+@media(prefers-reduced-motion:reduce){.stk .dot,.ly,.ly .ch span{transition:none}}
+</style>
+<section class="s wrap" id="works">
+  <div class="head"><span class="k">09</span><h2>Tools I use, layer by layer</h2></div>
+  <p class="sub">Follow one request through a system I build, from the screen to the cloud. Click a layer to stop on it.</p>
+  <ol class="stk" id="stk"><i class="dot" id="stkdot"></i><li class="ly on" data-i="0"><span class="n">01</span><div class="lt"><b>Interface</b><em>What the user sees and clicks.</em></div><div class="ch"><span>TypeScript</span><span>React</span><span>Next.js</span><span>Tailwind</span><span>Figma</span></div></li><li class="ly" data-i="1"><span class="n">02</span><div class="lt"><b>Services</b><em>The API behind it.</em></div><div class="ch"><span>Python</span><span>FastAPI</span><span>Node.js</span><span>REST APIs</span></div></li><li class="ly" data-i="2"><span class="n">03</span><div class="lt"><b>LLM layer</b><em>Models, tools and agents, routed and guarded.</em></div><div class="ch"><span>LangChain</span><span>LangGraph</span><span>LiteLLM</span><span>Ollama</span><span>MCP</span><span>Pydantic AI</span><span>DSPy</span></div></li><li class="ly" data-i="3"><span class="n">04</span><div class="lt"><b>Retrieval and data</b><em>Where answers come from and where state lives.</em></div><div class="ch"><span>PostgreSQL</span><span>pgvector</span><span>Qdrant</span><span>Redis</span><span>MongoDB</span><span>SQL</span></div></li><li class="ly" data-i="4"><span class="n">05</span><div class="lt"><b>Models</b><em>Forecasting, vision and ranking.</em></div><div class="ch"><span>Forecasting</span><span>Computer vision</span><span>Recommenders</span><span>NLP</span><span>LoRA</span></div></li><li class="ly" data-i="5"><span class="n">06</span><div class="lt"><b>Evals and watching</b><em>Every change is measured and traced.</em></div><div class="ch"><span>Braintrust</span><span>Ragas</span><span>promptfoo</span><span>DeepEval</span><span>Langfuse</span><span>Phoenix</span><span>OpenTelemetry</span><span>Locust</span></div></li><li class="ly" data-i="6"><span class="n">07</span><div class="lt"><b>Ship</b><em>Tested, packaged, deployed.</em></div><div class="ch"><span>Docker</span><span>Playwright</span><span>CI</span><span>AWS</span><span>GCP</span></div></li></ol>
+</section>
+<style>
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.tl .when{font:500 13px var(--mono);color:var(--mute)}
+.tl h3{font-size:20px;margin-bottom:4px}
+.tl p{margin:0;color:var(--mute);font-size:16px}
+@media (max-width:600px){.tl li{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="s wrap" id="work">
+  <div class="head"><span class="k">10</span><h2>Experience</h2></div>
+  <ol class="tl">
+    <li><span class="when">2024 to now</span><div><h3>Engineering Manager and full-stack data/ML engineer</h3><p>Founding-team engineering lead at a B2B SaaS startup. I lead a team of 8 (data scientists, backend and frontend engineers, interns), own the LLM and forecasting stack, and built the shared frontend system behind 7 apps for 4 clients.</p></div></li>
+    <li><span class="when">Contract work</span><div><h3>Independent AI and automation projects</h3><p>Contracts for UK and US clients, including computer vision and AI automation delivered on time. Client details stay confidential, so I explain approach and decisions in interviews.</p></div></li>
+    <li><span class="when">Earlier</span><div><h3>Data and ML roles at startups and PayPal</h3><p>Founding data and ML hire at early-stage companies, after an M.Tech in Computer Science from BITS Pilani. My first job started in 2014.</p></div></li>
+  </ol>
+</section>
+
+<style>
+.contact{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;display:grid;gap:14px}
+.contact h3{font-size:28px}
+.contact p{margin:0;color:var(--mute)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+footer{padding:48px 0 56px;color:var(--mute);font:400 13px var(--mono)}
+</style>
+<section class="s wrap" id="contact">
+  <div class="head"><span class="k">11</span><h2>Contact</h2></div>
+  <div class="contact">
+    <h3>Available for contract work, immediate start.</h3>
+    <p>I work as an independent contractor and invoice in my own name. The quickest way to reach me is email.</p>
+    <div class="links">
+      <a class="btn main" href="https://github.com/shilpa-angadi">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/shilpa-a-443b3516b">LinkedIn</a>
+    </div>
+    <p>Email: shilpa.rpns@gmail.com</p>
+  </div>
+</section>
+<footer class="wrap">© Shilpa Angadi</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function $(id){return document.getElementById(id)}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function rng(s){return function(){s|=0;s=s+0x0f766eF5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){return Math.sqrt(-2*Math.log(r()+1e-9))*Math.cos(2*Math.PI*r())}
+var tickers=[];
+function reg(host,fn){var o={vis:true,fn:fn};new IntersectionObserver(function(e){o.vis=e[0].isIntersecting}).observe(host);tickers.push(o);return o}
+function loop(t){requestAnimationFrame(loop);for(var i=0;i<tickers.length;i++){var o=tickers[i];if(o.vis){try{o.fn(t/1000)}catch(e){o.vis=false;console.error(e)}}}}
+function chip(parent,label,fn){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;b.onclick=fn;parent.appendChild(b);return b}
+
+/* ---------- 3D helpers ---------- */
+var SPR=null;
+function sprite(){if(SPR)return SPR;var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d');var gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.45,'rgba(255,255,255,.85)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);SPR=new THREE.CanvasTexture(c);return SPR}
+function make3D(host,fov,cp,auto){
+  var r;try{r=new THREE.WebGLRenderer({antialias:true})}catch(e){host.innerHTML='<p class="nogl">This demo needs WebGL, which is turned off in this browser.</p>';return null}
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.setClearColor(0xeef7fb,1);host.appendChild(r.domElement);
+  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(fov,1,.1,100);cam.position.set(cp[0],cp[1],cp[2]);cam.lookAt(0,0,0);
+  var o={r:r,scene:scene,cam:cam,group:new THREE.Group(),tick:null,onclick:null,auto:RM?0:auto,d:{down:false,moved:0,lx:0,ly:0,vy:0}};
+  scene.add(o.group);
+  function size(){var w=host.clientWidth||300,h=host.clientHeight||300;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  size();new ResizeObserver(size).observe(host);
+  var d=o.d,el=r.domElement;
+  el.addEventListener('pointerdown',function(e){d.down=true;d.moved=0;d.lx=e.clientX;d.ly=e.clientY;d.vy=0;try{el.setPointerCapture(e.pointerId)}catch(x){}});
+  el.addEventListener('pointermove',function(e){if(!d.down)return;var dx=e.clientX-d.lx,dy=e.clientY-d.ly;d.lx=e.clientX;d.ly=e.clientY;d.moved+=Math.abs(dx)+Math.abs(dy);o.group.rotation.y+=dx*.008;o.group.rotation.x=clamp(o.group.rotation.x+dy*.006,-1.1,1.1);d.vy=dx*.008});
+  el.addEventListener('pointerup',function(e){if(d.down&&d.moved<6&&o.onclick)o.onclick(e);d.down=false});
+  el.addEventListener('pointercancel',function(){d.down=false});
+  reg(host,function(t){if(!d.down){o.group.rotation.y+=d.vy+o.auto;d.vy*=.94}if(o.tick)o.tick(t);r.render(scene,cam)});
+  return o;
+}
+function rayPoint(o,e,obj){var el=o.r.domElement,rc=el.getBoundingClientRect();var ndc=new THREE.Vector2(((e.clientX-rc.left)/rc.width)*2-1,-((e.clientY-rc.top)/rc.height)*2+1);var rc2=new THREE.Raycaster();rc2.setFromCamera(ndc,o.cam);var h=rc2.intersectObject(obj);return h.length?obj.worldToLocal(h[0].point.clone()):null}
+
+/* ---------- page motion ---------- */
+function fx(){
+  var pb=document.createElement('div');pb.id='prog';document.body.appendChild(pb);
+  function sc(){var h=document.documentElement;pb.style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+'%'}addEventListener('scroll',sc,{passive:true});sc();
+  if(RM||!window.IntersectionObserver)return;
+  var els=[].slice.call(document.querySelectorAll('section.s .head,section.s .sub,.fcard,.lab,.card,.uses>div,.tl li,.contact'));
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+  els.forEach(function(el,i){if(el.getBoundingClientRect().top>innerHeight*.95){el.classList.add('rv');el.style.transitionDelay=((i%4)*80)+'ms';io.observe(el)}});
+  /* count up */
+  var nb=[].slice.call(document.querySelectorAll('.nums b')),done=false;
+  if(nb.length){new IntersectionObserver(function(es,o){if(done||!es[0].isIntersecting)return;done=true;o.disconnect();var t0=performance.now();var tg=nb.map(function(b){return +b.textContent});
+    (function st(t){var k=clamp((t-t0)/1300,0,1),e=1-Math.pow(1-k,3);nb.forEach(function(b,i){b.textContent=Math.round(tg[i]*e)});if(k<1)requestAnimationFrame(st)})(t0)}).observe(document.querySelector('.nums'))}
+  /* tilt */
+  if(matchMedia('(hover:hover)').matches){[].slice.call(document.querySelectorAll('.fcard,.card')).forEach(function(c){
+    c.addEventListener('pointermove',function(e){var rc=c.getBoundingClientRect(),px=(e.clientX-rc.left)/rc.width-.5,py=(e.clientY-rc.top)/rc.height-.5;c.style.transitionDelay='0ms';c.style.transform='perspective(700px) rotateX('+(-py*7)+'deg) rotateY('+(px*7)+'deg) translateY(-3px)'});
+    c.addEventListener('pointerleave',function(){c.style.transform=''})});
+    /* sparkle trail */
+    var cv=document.createElement('canvas');cv.id='spk';document.body.appendChild(cv);var x=cv.getContext('2d'),ps=[],run=false,W=0,Hh=0;
+    function rs(){W=cv.width=innerWidth;Hh=cv.height=innerHeight}rs();addEventListener('resize',rs);
+    addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;for(var i=0;i<2;i++)ps.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4-.3,l:1,r:1.5+Math.random()*2.5,c:Math.random()<.5?'37,99,235':'16,185,129'});if(!run){run=true;requestAnimationFrame(tick)}});
+    function tick(){x.clearRect(0,0,W,Hh);ps=ps.filter(function(p){return p.l>0});ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.l-=.025;x.fillStyle='rgba('+p.c+','+(p.l*.7)+')';x.beginPath();x.arc(p.x,p.y,p.r*p.l+.3,0,6.283);x.fill()});if(ps.length)requestAnimationFrame(tick);else run=false}}
+}
+
+/* ---------- hero skill city ---------- */
+function city(){
+  var host=$('city');if(typeof THREE==='undefined'){return}
+  var r;try{r=new THREE.WebGLRenderer({antialias:true})}catch(e){return}
+  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.setClearColor(0xeef7fb,1);host.appendChild(r.domElement);
+  var scene=new THREE.Scene();scene.fog=new THREE.Fog(0xeef7fb,34,64);
+  var cam=new THREE.PerspectiveCamera(40,1,.1,150);
+  var el=r.domElement,mx=0,my=0,tx=0,ty=0,hot=null,tip=$('tip'),ptr=null;
+  function size(){var w=host.clientWidth||600,h=host.clientHeight||500;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+  size();new ResizeObserver(size).observe(host);
+  scene.add(new THREE.HemisphereLight(0xffffff,0xcfe3f0,.78));
+  var sun=new THREE.DirectionalLight(0xffffff,.62);sun.position.set(9,16,7);scene.add(sun);
+  var gnd=new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.MeshBasicMaterial({color:0xf6fbfd}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.02;scene.add(gnd);
+  var grid=new THREE.GridHelper(60,60,0xc9e0ec,0xdcebf3);grid.position.y=.01;scene.add(grid);
+  function winTex(base,win){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,64,64);
+    g.fillStyle=win;for(var a=0;a<2;a++)for(var b=0;b<2;b++){g.fillRect(6+a*32,9+b*32,20,12)}
+    g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,0,64,2);
+    var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(r.capabilities&&r.capabilities.getMaxAnisotropy)t.anisotropy=Math.min(4,r.capabilities.getMaxAnisotropy());return t}
+  function tag(text,sub){var c=document.createElement('canvas');c.width=320;c.height=84;var g=c.getContext('2d');
+    g.fillStyle='rgba(255,255,255,.94)';g.strokeStyle='#c9e0ea';g.lineWidth=3;var x=4,y=6,w=312,h=72,rr=18;
+    g.beginPath();g.moveTo(x+rr,y);g.arcTo(x+w,y,x+w,y+h,rr);g.arcTo(x+w,y+h,x,y+h,rr);g.arcTo(x,y+h,x,y,rr);g.arcTo(x,y,x+w,y,rr);g.closePath();g.fill();g.stroke();
+    g.textAlign='center';g.fillStyle='#0f2038';g.font='600 30px sans-serif';g.fillText(text,160,44);g.fillStyle='#52667f';g.font='500 20px sans-serif';g.fillText(sub,160,68);
+    var m=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false});var s=new THREE.Sprite(m);s.scale.set(2.5,.66,1);return s}
+  var D=[
+   {n:'AI and LLM',c:0x2563eb,base:'#7aa6f6',win:'#eef4ff',plate:0xdbe8fd,at:[-6.2,-4],s:[['LLM apps',4],['RAG',4],['Agents',4],['NLP',5],['Machine learning',5],['Forecasting',6]]},
+   {n:'Data and backend',c:0x0ea5e9,base:'#86cff4',win:'#eefaff',plate:0xdaf1fb,at:[6.2,-4],s:[['Data and ML overall',12],['Python',6],['PostgreSQL',6],['Node.js',6],['Redis',6],['Data structures',5]]},
+   {n:'Frontend',c:0x14b8a6,base:'#77dccb',win:'#effffb',plate:0xd8f6ef,at:[-5.6,4.6],s:[['TypeScript',6],['React',6],['Next.js',6],['Tailwind',6],['Figma',6]]},
+   {n:'Delivery',c:0x10b981,base:'#8fe0a8',win:'#f0fff5',plate:0xdcf7e4,at:[5.6,4.6],s:[['Engineers led',8,'8 engineers on my team'],['Apps shipped',7,'7 apps on one shared system'],['Clients served',4,'4 client products']]},
+   {n:'Cloud',c:0x64748b,base:'#b9c9e6',win:'#f4f8ff',plate:0xe4ecf8,at:[0,.2],s:[['AWS',6],['GCP',6]]}];
+  var towers=[],lg=$('clegend'),SP=1.75;
+  D.forEach(function(d){var sp=document.createElement('span');sp.innerHTML='<span style="color:#'+('000000'+d.c.toString(16)).slice(-6)+'">●</span> '+d.n;lg.appendChild(sp);
+    var n=d.s.length,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),pw=cols*SP+.9,pd=rows*SP+.9;
+    var plate=new THREE.Mesh(new THREE.BoxGeometry(pw,.14,pd),new THREE.MeshLambertMaterial({color:d.plate}));plate.position.set(d.at[0],.07,d.at[1]);scene.add(plate);
+    var tex=winTex(d.base,d.win);
+    d.s.forEach(function(b,k){var col=k%cols,row=Math.floor(k/cols),x=d.at[0]+(col-(cols-1)/2)*SP,z=d.at[1]+(row-(rows-1)/2)*SP,h=b[1]*.62+.8;
+      var t=tex.clone();t.needsUpdate=true;t.repeat.set(2,Math.max(1,Math.round(h/.9)));
+      var side=new THREE.MeshLambertMaterial({map:t,color:0xffffff,emissive:0x000000}),top=new THREE.MeshLambertMaterial({color:new THREE.Color(d.base).offsetHSL(0,0,.08),emissive:0x000000});
+      var m=new THREE.Mesh(new THREE.BoxGeometry(1.15,1,1.15),[side,side,top,top,side,side]);m.scale.y=.001;m.position.set(x,.14,z);scene.add(m);
+      var lab=tag(b[0],b[2]||(b[1]+' years'));lab.visible=false;scene.add(lab);
+      var o={m:m,lab:lab,side:side,top:top,x:x,z:z,h:h,name:b[0],label:b[2]||('about '+b[1]+' years'),d:d.n,delay:.2+Math.random()*1.2,lift:0};
+      m.userData.o=o;towers.push(o)})});
+  var ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),meshes=towers.map(function(o){return o.m});
+  el.addEventListener('pointermove',function(e){var rc=el.getBoundingClientRect();ptr={x:e.clientX-rc.left,y:e.clientY-rc.top,w:rc.width,h:rc.height};tx=(ptr.x/rc.width-.5)*2;ty=(ptr.y/rc.height-.5)*2});
+  el.addEventListener('pointerdown',function(e){var rc=el.getBoundingClientRect();ptr={x:e.clientX-rc.left,y:e.clientY-rc.top,w:rc.width,h:rc.height}});
+  el.addEventListener('pointerleave',function(){ptr=null});
+  var em=new THREE.Color(0x2563eb);
+  reg(host,function(t){
+    towers.forEach(function(o){var q=RM?1:clamp((t-o.delay)/1.4,0,1),e=1-Math.pow(1-q,3),on=o===hot;o.lift+=((on?1:0)-o.lift)*.18;
+      var h=Math.max(.001,o.h*e)+o.lift*.35;o.m.scale.y=h;o.m.position.y=.14+h/2;
+      o.side.emissive.copy(em).multiplyScalar(o.lift*.22);o.top.emissive.copy(em).multiplyScalar(o.lift*.22);
+      o.lab.visible=e>.85;o.lab.position.set(o.x,.14+h+.62,o.z);o.lab.material.opacity=hot&&!on?.45:1});
+    mx+=(tx-mx)*.04;my+=(ty-my)*.04;var ang=(RM?0:t*.04)+mx*.5+.35;
+    cam.position.set(Math.sin(ang)*21,11+my*2.2,Math.cos(ang)*21);cam.lookAt(0,1.8,0);
+    hot=null;tip.style.opacity=0;
+    if(ptr){ndc.set(ptr.x/ptr.w*2-1,-(ptr.y/ptr.h)*2+1);ray.setFromCamera(ndc,cam);var h=ray.intersectObjects(meshes,false);if(h.length){hot=h[0].object.userData.o;tip.innerHTML=hot.name+'<small>'+hot.label+' · '+hot.d+'</small>';tip.style.left=ptr.x+'px';tip.style.top=ptr.y+'px';tip.style.opacity=1}}
+    r.render(scene,cam)});
+}
+
+/* ---------- eval gate ---------- */
+function evalGate(){
+  var S={c:400,k:12,r:0,m:0},BASE={c:400,k:6,r:0,m:0};
+  function sim(q){var rec=1-Math.exp(-q.k/6),np=q.k>8?(q.k-8)*(q.r?.4:1.3):0,ce=q.c===400?0:(q.c===200?-3:-4);
+    return{acc:clamp(48+30*rec+(q.m?12:0)+(q.r?6:0)+ce-np,0,97),gr:clamp(70+14*rec+(q.r?8:0)-np*1.1+(q.m?4:0)+ce*.5,0,98),cost:(q.k*q.c+400)*1000*(q.m?5:.5)/1e6,lat:.6+(q.m?1.4:.5)+q.k*q.c/6000+(q.r?.35:0)}}
+  var B=sim(BASE),OK='#16a34a',BAD='#dc2626';
+  var M=[{id:'acc',n:'Answer accuracy',f:function(v){return v.toFixed(0)+'%'},max:100,lim:B.acc,hi:true,hint:'must stay at or above baseline'},
+         {id:'gr',n:'Grounded answers',f:function(v){return v.toFixed(0)+'%'},max:100,lim:B.gr,hi:true,hint:'answers supported by retrieved text'},
+         {id:'cost',n:'Cost per 1,000 questions',f:function(v){return '$'+v.toFixed(2)},max:30,lim:B.cost*3,hi:false,hint:'limit is 3x baseline'},
+         {id:'lat',n:'p95 latency',f:function(v){return v.toFixed(1)+' s'},max:5,lim:3,hi:false,hint:'limit is 3.0 s'}];
+  var box=$('emets');M.forEach(function(m){var d=document.createElement('div');d.className='met';d.innerHTML='<div class="top"><span>'+m.n+'</span><b id="v_'+m.id+'"></b></div><div class="tr"><div class="fi" id="f_'+m.id+'"></div><div class="lim" style="left:'+(m.lim/m.max*100)+'%"></div></div><small>'+m.hint+'</small>';box.appendChild(d)});
+  function group(id,opts,key){var el=$(id),bs=[];opts.forEach(function(o){bs.push([o[0],chip(el,o[1],function(){S[key]=o[0];upd()})])});return bs}
+  var gc=group('ec',[[200,'200'],[400,'400'],[800,'800']],'c'),gr=group('er',[[0,'off'],[1,'on']],'r'),gm=group('em',[[0,'small'],[1,'large']],'m');
+  $('ek').addEventListener('input',function(){S.k=+this.value;upd()});
+  var pre=$('epre');[['More context, no reranker',{c:400,k:12,r:0,m:0}],['Add a reranker',{c:400,k:12,r:1,m:0}],['Switch to a bigger model',{c:400,k:12,r:1,m:1}],['Back to baseline',BASE]].forEach(function(p){chip(pre,p[0],function(){S={c:p[1].c,k:p[1].k,r:p[1].r,m:p[1].m};upd()})});
+  function mark(bs,v){bs.forEach(function(b){b[1].className='chip'+(b[0]===v?' on':'')})}
+  function upd(){var v=sim(S),fails=[],rules=[];
+    M.forEach(function(m){var x=v[m.id],pass=m.hi?x>=m.lim-1e-9:x<=m.lim;if(!pass)fails.push(m);
+      $('v_'+m.id).textContent=m.f(x);var f=$('f_'+m.id);f.style.width=clamp(x/m.max*100,1,100)+'%';f.style.background=pass?OK:BAD;
+      rules.push('<li style="color:'+(pass?OK:BAD)+'">'+(pass?'✓ ':'✗ ')+m.n.toLowerCase()+'</li>')});
+    $('ek').value=S.k;$('ekv').textContent=S.k;mark(gc,S.c);mark(gr,S.r);mark(gm,S.m);
+    var ok=!fails.length,msg;
+    if(ok)msg=S.k===6&&!S.r&&!S.m&&S.c===400?'This is the baseline, so every rule passes by definition.':'Passed. No regressions, inside the cost and latency budget. Safe to merge.';
+    else{var nm=fails.map(function(m){return m.n.toLowerCase()}).join(' and ');msg='Blocked on '+nm+'. ';
+      if(v.acc>=B.acc&&v.gr<B.gr)msg+='Accuracy went up, but answers are less grounded: extra context without a reranker lets noise in.';
+      else if(v.cost>B.cost*3||v.lat>3)msg+='Quality is better, but it costs too much or is too slow for what it buys.';
+      else msg+='This change made the system worse than the baseline.'}
+    $('egate').innerHTML='<div class="st2" style="background:'+(ok?OK:BAD)+'">'+(ok?'CI: pass':'CI: blocked')+'</div><ul>'+rules.join('')+'</ul><div class="msg">'+msg+'</div>'}
+  upd();
+}
+
+/* ---------- 01 embedding space ---------- */
+function embed(){
+  if(typeof THREE==='undefined'){return}var host=$('embedhost');var o=make3D(host,50,[0,0,10.5],.0022);if(!o)return;
+  var C=[
+   {n:'Forecasting',c:0x0ea5e9,p:[3,1,0],k:'forecast demand predict sales trend seasonal quarter time series',t:['Seasonal demand model notes','Backtest results by region','Forecast error review','Promo uplift analysis','Holiday demand curves','Weekly planning forecast','Model drift checklist','Trend decomposition guide']},
+   {n:'Data platform',c:0x10b981,p:[-3,1.5,1],k:'data pipeline database schema query warehouse etl postgres index batch table',t:['Pipeline retry policy','Schema migration notes','Query performance review','Batch job scheduling','Index tuning guide','Data quality checks','Backfill runbook','Cache invalidation rules']},
+   {n:'Vision',c:0x2563eb,p:[0,-2.5,2.5],k:'image vision camera detect defect video photo object',t:['Defect detection pipeline','Camera calibration notes','Labeling guidelines','Object detector benchmarks','Image augmentation recipes','Inspection model review','Edge deployment checklist','Annotation QA process']},
+   {n:'Agents',c:0x3b82f6,p:[.5,3,-2.5],k:'agent tool workflow automation orchestrate automate task call',t:['Tool-calling agent design','Retry and fallback rules','Agent trace viewer notes','Workflow automation recipe','Guardrails for tool use','Planner and executor split','Cost cap policy','Human approval step']},
+   {n:'Retrieval',c:0x93c5fd,p:[-2.5,-1.5,-2],k:'search rag retrieval embedding document vector chunk semantic rerank',t:['Chunking strategy memo','Hybrid search tuning','Reranker evaluation','Embedding model comparison','Citation format spec','Index refresh job','Query rewriting notes','Grounding check design']},
+   {n:'Compliance',c:0x34d399,p:[2.5,-1.5,-2.5],k:'security audit compliance privacy policy risk access control evidence gdpr',t:['Access review evidence','Data retention policy','Audit control mapping','Privacy impact notes','Incident response steps','Vendor risk review','Encryption standards','Logging and monitoring plan']}];
+  var r=rng(7),P=[],pos=[],col=[],per=120;
+  C.forEach(function(c,ci){var cc=new THREE.Color(c.c).multiplyScalar(1);for(var i=0;i<per;i++){var x=c.p[0]+gauss(r)*.85,y=c.p[1]+gauss(r)*.85,z=c.p[2]+gauss(r)*.85;P.push({x:x,y:y,z:z,c:ci,i:i});pos.push(x,y,z);col.push(cc.r,cc.g,cc.b)}});
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  o.group.add(new THREE.Points(g,new THREE.PointsMaterial({size:.2,map:sprite(),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.NormalBlending})));
+  var K=8,hp=new Float32Array(K*3),hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.BufferAttribute(hp,3));
+  var hm=new THREE.PointsMaterial({size:.1,map:sprite(),color:0x0f2a5c,transparent:true,depthWrite:false,blending:THREE.NormalBlending});o.group.add(new THREE.Points(hg,hm));
+  var lp=new Float32Array(K*6),lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.BufferAttribute(lp,3));
+  var lm=new THREE.LineBasicMaterial({color:0x2563eb,transparent:true,opacity:0});o.group.add(new THREE.LineSegments(lg,lm));
+  var bp=new Float32Array(3),bg=new THREE.BufferGeometry();bg.setAttribute('position',new THREE.BufferAttribute(bp,3));
+  var bm=new THREE.PointsMaterial({size:.9,map:sprite(),color:0x2563eb,transparent:true,depthWrite:false,blending:THREE.NormalBlending,opacity:0});o.group.add(new THREE.Points(bg,bm));
+  var lt=1,cnt=0;
+  function hash(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+  function place(q){var w=q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean),sx=0,sy=0,sz=0,n=0;
+    C.forEach(function(c){var m=0;w.forEach(function(x){if(x.length>2&&c.k.indexOf(x.slice(0,Math.max(4,x.length-2)))>-1)m++});if(m){sx+=c.p[0]*m;sy+=c.p[1]*m;sz+=c.p[2]*m;n+=m}});
+    var rr=rng(hash(q));if(n)return[sx/n+gauss(rr)*.25,sy/n+gauss(rr)*.25,sz/n+gauss(rr)*.25];
+    var a=rr()*6.283,b=Math.acos(2*rr()-1),R=3.2*rr()+.5;return[R*Math.sin(b)*Math.cos(a),R*Math.sin(b)*Math.sin(a),R*Math.cos(b)]}
+  function run(q){q=q.trim();if(!q)return;var p=place(q);
+    var d=P.map(function(pt,i){var dx=pt.x-p[0],dy=pt.y-p[1],dz=pt.z-p[2];return{i:i,d:Math.sqrt(dx*dx+dy*dy+dz*dz)}}).sort(function(a,b){return a.d-b.d}).slice(0,K);
+    var ul=$('eres');ul.innerHTML='<h4>top 8 chunks</h4>';
+    d.forEach(function(e,k){var pt=P[e.i],c=C[pt.c];hp[k*3]=pt.x;hp[k*3+1]=pt.y;hp[k*3+2]=pt.z;lp[k*6]=p[0];lp[k*6+1]=p[1];lp[k*6+2]=p[2];lp[k*6+3]=pt.x;lp[k*6+4]=pt.y;lp[k*6+5]=pt.z;
+      if(k<6){var li=document.createElement('li');var dot=document.createElement('i');dot.style.background='#'+('000000'+c.c.toString(16)).slice(-6);var s=document.createElement('span');s.textContent=c.t[pt.i%c.t.length];var b=document.createElement('b');b.textContent=Math.max(0,1-e.d/4.5).toFixed(2);li.appendChild(dot);li.appendChild(s);li.appendChild(b);ul.appendChild(li)}});
+    bp[0]=p[0];bp[1]=p[1];bp[2]=p[2];hg.attributes.position.needsUpdate=true;lg.attributes.position.needsUpdate=true;bg.attributes.position.needsUpdate=true;lt=0}
+  o.tick=function(t){if(lt<1){lt=Math.min(1,lt+.025)}var e=1-Math.pow(1-lt,3);hm.size=.1+.3*e;lm.opacity=.75*e;bm.opacity=e;bm.size=.7+.25*Math.sin(t*4)};
+  var chips=$('eqchips');['demand forecast','supplier delay','defect detection','tool-calling agent','semantic search','audit evidence'].forEach(function(q){chip(chips,q,function(){$('eq').value=q;run(q)})});
+  var legend=document.createElement('span');legend.style.cssText='margin-left:auto;display:flex;gap:10px;flex-wrap:wrap;font:400 11px var(--mono);color:var(--labmute)';
+  C.forEach(function(c){var s=document.createElement('span');s.innerHTML='<span style="color:#'+('000000'+c.c.toString(16)).slice(-6)+'">●</span> '+c.n;legend.appendChild(s)});chips.appendChild(legend);
+  $('eqgo').onclick=function(){run($('eq').value)};$('eq').addEventListener('keydown',function(e){if(e.key==='Enter')run(this.value)});
+  run($('eq').value);
+}
+
+/* ---------- 02 neural network playground ---------- */
+function nnDemo(){
+  var cv=$('nncv'),ctx=cv.getContext('2d'),S=460;cv.width=cv.height=S;
+  var H=10,o1=0,ob1=H*2,o2=ob1+H,ob2=o2+H*H,o3=ob2+H,ob3=o3+H,TOT=ob3+1;
+  var th=new Float64Array(TOT),gr=new Float64Array(TOT),mm=new Float64Array(TOT),vv=new Float64Array(TOT),tt=0,step=0,hist=[];
+  var h1=new Float64Array(H),h2=new Float64Array(H),d1=new Float64Array(H),d2=new Float64Array(H);
+  var pts=[],kind='spiral',addCls=1,playing=true,fc=0,lossV=0,accV=0;
+  function init(){var r=Math.random;function xv(a,b,n,s){for(var i=0;i<n;i++)th[s+i]=(r()*2-1)*Math.sqrt(6/(a+b))}
+    th.fill(0);xv(2,H,H*2,o1);xv(H,H,H*H,o2);xv(H,1,H,o3);mm.fill(0);vv.fill(0);tt=0;step=0;hist=[]}
+  function fwd(x,y){for(var i=0;i<H;i++)h1[i]=Math.tanh(th[o1+i*2]*x+th[o1+i*2+1]*y+th[ob1+i]);
+    for(var j=0;j<H;j++){var s=th[ob2+j];for(var i2=0;i2<H;i2++)s+=th[o2+j*H+i2]*h1[i2];h2[j]=Math.tanh(s)}
+    var z=th[ob3];for(var k=0;k<H;k++)z+=th[o3+k]*h2[k];return 1/(1+Math.exp(-z))}
+  function back(x,y,t){var p=fwd(x,y),dz=p-t;gr[ob3]+=dz;for(var k=0;k<H;k++){gr[o3+k]+=dz*h2[k];d2[k]=dz*th[o3+k]*(1-h2[k]*h2[k])}
+    for(var i=0;i<H;i++)d1[i]=0;
+    for(var j=0;j<H;j++){gr[ob2+j]+=d2[j];for(var i2=0;i2<H;i2++){gr[o2+j*H+i2]+=d2[j]*h1[i2];d1[i2]+=d2[j]*th[o2+j*H+i2]}}
+    for(var a=0;a<H;a++){var dd=d1[a]*(1-h1[a]*h1[a]);gr[o1+a*2]+=dd*x;gr[o1+a*2+1]+=dd*y;gr[ob1+a]+=dd}}
+  function train(){if(!pts.length)return;gr.fill(0);var B=24;for(var b=0;b<B;b++){var p=pts[(Math.random()*pts.length)|0];back(p.x,p.y,p.c)}
+    tt++;var lr=.02,b1=.9,b2=.999,c1=1-Math.pow(b1,tt),c2=1-Math.pow(b2,tt);
+    for(var i=0;i<TOT;i++){var g=gr[i]/B;mm[i]=b1*mm[i]+(1-b1)*g;vv[i]=b2*vv[i]+(1-b2)*g*g;th[i]-=lr*(mm[i]/c1)/(Math.sqrt(vv[i]/c2)+1e-8)}step++}
+  function make(k){var r=Math.random,a=[],n=100,i,t,an,rr,q;
+    for(i=0;i<n;i++){
+      if(k==='circles'){rr=r()*.38;an=r()*6.283;a.push({x:Math.cos(an)*rr,y:Math.sin(an)*rr,c:1});rr=.68+r()*.25;an=r()*6.283;a.push({x:Math.cos(an)*rr,y:Math.sin(an)*rr,c:0})}
+      else if(k==='xor'){var x=r()*1.8-.9,y=r()*1.8-.9;if(Math.abs(x)<.08)x+=.2;if(Math.abs(y)<.08)y+=.2;a.push({x:x,y:y,c:(x>0)!==(y>0)?1:0})}
+      else if(k==='moons'){an=r()*Math.PI;a.push({x:Math.cos(an)*.6-.2+gauss(r)*.05,y:Math.sin(an)*.6-.15+gauss(r)*.05,c:0});an=r()*Math.PI;a.push({x:.2-Math.cos(an)*.6+gauss(r)*.05,y:.15-Math.sin(an)*.6+gauss(r)*.05,c:1})}
+      else{t=.08+r()*.92;an=t*3*Math.PI;q=t*.9;a.push({x:Math.cos(an)*q+gauss(r)*.025,y:Math.sin(an)*q+gauss(r)*.025,c:0});a.push({x:-Math.cos(an)*q+gauss(r)*.025,y:-Math.sin(an)*q+gauss(r)*.025,c:1})}}
+    return a}
+  var G=44,off=document.createElement('canvas');off.width=off.height=G;var octx=off.getContext('2d'),img=octx.createImageData(G,G);
+  function draw(){for(var j=0;j<G;j++)for(var i=0;i<G;i++){var p=fwd((i+.5)/G*2-1,(j+.5)/G*2-1),a=.14+.62*Math.abs(2*p-1),c=p>.5?[16,185,129]:[99,102,241],k=(j*G+i)*4;img.data[k]=246*(1-a)+c[0]*a;img.data[k+1]=240*(1-a)+c[1]*a;img.data[k+2]=255*(1-a)+c[2]*a;img.data[k+3]=255}
+    octx.putImageData(img,0,0);ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,S,S);
+    pts.forEach(function(p){ctx.beginPath();ctx.arc((p.x+1)/2*S,(p.y+1)/2*S,5,0,6.283);ctx.fillStyle=p.c?'#10b981':'#38bdf8';ctx.fill();ctx.lineWidth=1.5;ctx.strokeStyle='rgba(255,255,255,.9)';ctx.stroke()})}
+  function stats(){var l=0,ok=0;pts.forEach(function(p){var q=fwd(p.x,p.y);l-=p.c?Math.log(q+1e-9):Math.log(1-q+1e-9);if((q>.5)===(p.c===1))ok++});lossV=l/Math.max(1,pts.length);accV=ok/Math.max(1,pts.length);hist.push(lossV);if(hist.length>140)hist.shift();
+    $('nstep').textContent=step;$('nloss').textContent=lossV.toFixed(3);$('nacc').textContent=Math.round(accV*100)+'%';
+    var s=$('spark').getContext('2d'),w=300,h=60;s.clearRect(0,0,w,h);s.strokeStyle='#2563eb';s.lineWidth=2;s.beginPath();hist.forEach(function(v,i){var x=i/139*w,y=h-4-clamp(v/.8,0,1)*(h-8);i?s.lineTo(x,y):s.moveTo(x,y)});s.stroke()}
+  var bar=$('nnbar'),btns={};
+  ['spiral','circles','xor','moons'].forEach(function(k){btns[k]=chip(bar,k,function(){kind=k;pts=make(k);init();mark()})});
+  function mark(){for(var k in btns)btns[k].className='chip'+(k===kind?' on':'')}
+  var pb=chip(bar,'pause',function(){playing=!playing;pb.textContent=playing?'pause':'train'});
+  chip(bar,'reset weights',function(){init()});
+  var cb=chip(bar,'adding: orange',function(){addCls=1-addCls;cb.textContent='adding: '+(addCls?'orange':'blue')});
+  cv.addEventListener('pointerdown',function(e){var rc=cv.getBoundingClientRect(),x=((e.clientX-rc.left)/rc.width)*2-1,y=((e.clientY-rc.top)/rc.height)*2-1;pts.push({x:x,y:y,c:e.shiftKey?1-addCls:addCls})});
+  pts=make(kind);init();mark();
+  reg(cv,function(){if(playing){for(var i=0;i<10;i++)train()}if(fc++%6===0)stats();draw()});
+}
+
+/* ---------- 03 optimizers on a loss landscape ---------- */
+function descent(){
+  if(typeof THREE==='undefined')return;var host=$('deschost');var o=make3D(host,45,[0,7.5,9.5],0);if(!o)return;
+  function f(x,y){return .07*(x*x+y*y)-1.5*Math.exp(-((x-2)*(x-2)+(y-1.5)*(y-1.5))/1.3)-1.1*Math.exp(-((x+2.2)*(x+2.2)+(y+1)*(y+1))/1.6)-.8*Math.exp(-((x+.3)*(x+.3)+(y-2.6)*(y-2.6))/.9)+.28*Math.sin(1.4*x)*Math.sin(1.4*y)}
+  var HS=.8,L=5,seg=90,geo=new THREE.PlaneGeometry(2*L,2*L,seg,seg);geo.rotateX(-Math.PI/2);
+  var p=geo.attributes.position,cols=new Float32Array(p.count*3),lo=1e9,hi=-1e9,i;
+  for(i=0;i<p.count;i++){var v=f(p.getX(i),p.getZ(i));p.setY(i,v*HS);lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  var c0=new THREE.Color(0x1d4ed8),c1=new THREE.Color(0x60a5fa),c2=new THREE.Color(0x6ee7b7),tmp=new THREE.Color();
+  for(i=0;i<p.count;i++){var u=(f(p.getX(i),p.getZ(i))-lo)/(hi-lo);u<.45?tmp.copy(c0).lerp(c1,u/.45):tmp.copy(c1).lerp(c2,(u-.45)/.55);cols[i*3]=tmp.r;cols[i*3+1]=tmp.g;cols[i*3+2]=tmp.b}
+  geo.setAttribute('color',new THREE.BufferAttribute(cols,3));geo.computeVertexNormals();
+  var mesh=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({vertexColors:true}));o.group.add(mesh);
+  var wf=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x1e3a8a,wireframe:true,transparent:true,opacity:.12}));o.group.add(wf);
+  o.scene.add(new THREE.AmbientLight(0xffffff,.65));var dl=new THREE.DirectionalLight(0xffffff,.8);dl.position.set(3,8,4);o.scene.add(dl);
+  var OPT=[{n:'SGD',c:0x0f2a5c},{n:'Momentum',c:0x10b981},{n:'Adam',c:0x2563eb}],sets=[],acc=0;
+  var lg=$('dlegend');OPT.forEach(function(q){var s=document.createElement('span');s.id='lg'+q.n;s.style.color='#'+('000000'+q.c.toString(16)).slice(-6);s.textContent='● '+q.n;lg.appendChild(s)});
+  function grad(x,y){var h=1e-3;return[(f(x+h,y)-f(x-h,y))/(2*h),(f(x,y+h)-f(x,y-h))/(2*h)]}
+  function drop(x,y){if(sets.length>=3){sets.shift().forEach(function(s){o.group.remove(s.ball);o.group.remove(s.line)})}
+    var set=OPT.map(function(q,k){var ball=new THREE.Mesh(new THREE.SphereGeometry(.17,16,16),new THREE.MeshBasicMaterial({color:q.c}));o.group.add(ball);
+      var tg=new THREE.BufferGeometry(),ta=new Float32Array(500*3);tg.setAttribute('position',new THREE.BufferAttribute(ta,3));tg.setDrawRange(0,0);var line=new THREE.Line(tg,new THREE.LineBasicMaterial({color:q.c,transparent:true,opacity:.9}));line.frustumCulled=false;o.group.add(line);
+      return{k:k,x:x+(k-1)*.04,y:y,vx:0,vy:0,m:[0,0],v:[0,0],t:0,ball:ball,line:line,ta:ta,tg:tg,n:0,fv:f(x,y)}});
+    set.forEach(function(s){mv(s)});sets.push(set)}
+  function mv(s){var yv=f(s.x,s.y)*HS;s.ball.position.set(s.x,yv+.17,s.y);s.fv=f(s.x,s.y);if(s.n<500){s.ta[s.n*3]=s.x;s.ta[s.n*3+1]=yv+.2;s.ta[s.n*3+2]=s.y;s.n++}else{s.ta.copyWithin(0,3);s.ta[1497]=s.x;s.ta[1498]=yv+.2;s.ta[1499]=s.y}s.tg.setDrawRange(0,s.n);s.tg.attributes.position.needsUpdate=true}
+  function stepOpt(s){var g=grad(s.x,s.y),dx,dy;
+    if(s.k===0){dx=-.55*g[0];dy=-.55*g[1]}
+    else if(s.k===1){s.vx=.88*s.vx-.22*g[0];s.vy=.88*s.vy-.22*g[1];dx=s.vx;dy=s.vy}
+    else{s.t++;var b1=.9,b2=.999;s.m[0]=b1*s.m[0]+(1-b1)*g[0];s.m[1]=b1*s.m[1]+(1-b1)*g[1];s.v[0]=b2*s.v[0]+(1-b2)*g[0]*g[0];s.v[1]=b2*s.v[1]+(1-b2)*g[1]*g[1];
+      var c1=1-Math.pow(b1,s.t),c2=1-Math.pow(b2,s.t);dx=-.14*(s.m[0]/c1)/(Math.sqrt(s.v[0]/c2)+1e-8);dy=-.14*(s.m[1]/c1)/(Math.sqrt(s.v[1]/c2)+1e-8)}
+    s.x=clamp(s.x+dx,-L,L);s.y=clamp(s.y+dy,-L,L);mv(s)}
+  o.onclick=function(e){var q=rayPoint(o,e,mesh);if(q)drop(q.x,q.z)};
+  $('dreset').onclick=function(){while(sets.length)sets.shift().forEach(function(s){o.group.remove(s.ball);o.group.remove(s.line)})};
+  o.group.rotation.x=.18;
+  o.tick=function(t){acc+=1;if(acc>=2){acc=0;sets.forEach(function(set){set.forEach(stepOpt)})}
+    var last=sets[sets.length-1];if(last&&((t*10)|0)%3===0){last.forEach(function(s,k){var el=$('lg'+OPT[k].n);if(el)el.textContent='● '+OPT[k].n+'  loss '+s.fv.toFixed(2)})}};
+  drop(-3.6,2.9);
+}
+
+/* ---------- 04 attention ---------- */
+function attn(){
+  var cv=$('acv'),ctx=cv.getContext('2d'),toks=[],A=[],head=0,hov=-1,rowH=28,DPR=Math.min(window.devicePixelRatio||1,2);
+  var STOP='the a an of to in on at and or because is was it its they them their he she his her that this with for by as but'.split(' '),PRON='it its they them their he she his her'.split(' ');
+  var HEADS=[['previous word','Each word looks at the word right before it, a pattern many real heads learn.'],['next content word','Each word looks forward to the next meaningful word, skipping filler words like "the".'],['who does "it" mean','Pronouns look back to the nearest noun-like word they might refer to. Other words mostly look at themselves.'],['similar words','Words that share letters or meaning look at each other, with a small bias toward neighbours.']];
+  function clean(w){return w.toLowerCase().replace(/[^a-z0-9']/g,'')}
+  function build(){toks=$('atxt').value.trim().split(/\s+/).filter(Boolean).slice(0,12);if(!toks.length)toks=['hello'];var n=toks.length,w=toks.map(clean),content=w.map(function(x){return STOP.indexOf(x)<0&&x.length>2});
+    A=HEADS.map(function(_,h){return w.map(function(a,i){var sc=[];for(var j=0;j<n;j++){var s=0,d=Math.abs(i-j);
+      if(h===0){s=j===i-1?4:(j===i?1:0);if(i===0)s=j===0?3:0}
+      else if(h===1){s=j>i&&content[j]?3.2-.5*d:(j===i?1.2:0);if(!sc.length&&0){}}
+      else if(h===2){if(PRON.indexOf(a)>-1){s=j<i&&content[j]?3.4-.45*d:0}else s=j===i?3:0}
+      else{var sh=0;for(var k=0;k<Math.min(3,a.length,w[j].length);k++)if(a[k]===w[j][k])sh++;s=(j===i?0:sh)*1.1+(a===w[j]?3:0)+1.2/(1+d)}
+      sc.push(s)}
+      var mx=Math.max.apply(null,sc),e=sc.map(function(v){return Math.exp(v-mx)}),sum=e.reduce(function(x,y){return x+y},0);return e.map(function(v){return v/sum})})});
+    size()}
+  function size(){var wpx=cv.clientWidth||600,hpx=toks.length*rowH+20;cv.width=wpx*DPR;cv.height=hpx*DPR;cv.style.height=hpx+'px'}
+  function draw(){var W=cv.width/DPR,n=toks.length;ctx.setTransform(DPR,0,0,DPR,0,0);ctx.clearRect(0,0,W,cv.height/DPR);ctx.font='500 13px "IBM Plex Mono",monospace';ctx.textBaseline='middle';
+    var lx=8,rx=W-8,mid1=Math.min(W*.3,150),mid2=W-mid1;
+    for(var i=0;i<n;i++){var y=18+i*rowH;
+      for(var j=0;j<n;j++){var a=A[head][i][j];if(a<.06)continue;var y2=18+j*rowH,sel=hov===i;if(hov>-1&&!sel)continue;
+        ctx.strokeStyle='rgba(37,99,235,'+(sel?clamp(a*1.2,.1,1):clamp(a*.5,.05,.4))+')';ctx.lineWidth=sel?1+a*5:1;ctx.beginPath();ctx.moveTo(mid1+6,y);ctx.bezierCurveTo(W/2,y,W/2,y2,mid2-6,y2);ctx.stroke()}}
+    for(var k=0;k<n;k++){var yy=18+k*rowH;ctx.textAlign='right';ctx.fillStyle=hov===k?'#2563eb':'#0f2038';ctx.fillText(toks[k],mid1,yy);ctx.textAlign='left';var tot=0;for(var q=0;q<n;q++)tot+=A[head][q][k];ctx.fillStyle=hov>-1?'rgba(15,32,56,'+(.35+.65*clamp(A[head][hov][k]*2,0,1))+')':'#0f2038';ctx.fillText(toks[k],mid2,yy)}}
+  function pick(e){var rc=cv.getBoundingClientRect(),y=e.clientY-rc.top,i=Math.floor((y-4)/rowH);hov=i>=0&&i<toks.length?i:-1;draw()}
+  cv.addEventListener('pointermove',pick);cv.addEventListener('pointerdown',pick);cv.addEventListener('pointerleave',function(){hov=-1;draw()});
+  var bar=$('abar'),bs=[];HEADS.forEach(function(h,i){bs.push(chip(bar,'head '+(i+1)+': '+h[0],function(){head=i;mark();draw()}))});
+  function mark(){bs.forEach(function(b,i){b.className='chip'+(i===head?' on':'')});$('adesc').textContent=HEADS[head][1]}
+  $('atxt').addEventListener('input',function(){hov=-1;build();draw()});new ResizeObserver(function(){size();draw()}).observe(cv);
+  build();mark();draw();
+}
+
+/* ---------- 05 RAG pipeline ---------- */
+function rag(){
+  var S=[
+  {n:'ingest',t:'Ingest',d:'Pull documents from files, databases and APIs. Clean them, keep metadata like source, date and permissions, and track changes so only new content is reprocessed.',c:'$ ingest --source ./docs --incremental\nread  128 files\nskip  121 unchanged\nkeep  7 new, metadata attached'},
+  {n:'chunk',t:'Chunk',d:'Split text on structure (headings, tables, paragraphs) rather than a fixed length, with a small overlap. Good chunks decide how good retrieval can be.',c:'$ chunk --by heading --max 400 --overlap 40\n7 docs -> 52 chunks\nmedian size 310 tokens'},
+  {n:'embed',t:'Embed',d:'Turn each chunk into a vector and store it next to a keyword index. Both are kept, because exact terms like part numbers need keyword search.',c:'$ embed --model text-embedding\n52 vectors written\nkeyword index updated'},
+  {n:'retrieve',t:'Retrieve',d:'Run vector and keyword search together, filter by what the user is allowed to see, and merge the results into one candidate list.',c:'query: "lead time for item 4471?"\nvector   top 20\nkeyword  top 20\nmerged   28 candidates'},
+  {n:'rerank',t:'Rerank',d:'A reranker scores each candidate against the question and keeps the best few. This cuts noise before the model sees anything.',c:'28 candidates -> top 5\nbest score 0.91\ncutoff 0.45 (drop the rest)'},
+  {n:'answer',t:'Answer and check',d:'The LLM answers only from the retrieved text and cites it. Then an eval layer checks the answer is grounded, and logs cost and latency.',c:'answer: 14 days [src 2, src 4]\ngrounded  yes\nlatency 1.8s  cost $0.004'}];
+  var i=0,playing=!RM,timer=null,tt=null,box=$('stages'),dt=$('dt'),dd=$('dd'),dc=$('dc'),bar=$('bar'),pb=$('play');
+  S.forEach(function(s,k){var b=document.createElement('button');b.className='st';b.type='button';b.setAttribute('role','tab');b.innerHTML='<i>0'+(k+1)+'</i>'+s.n;b.onclick=function(){go(k);if(playing)sched()};box.appendChild(b)});
+  function go(k){i=k;var bs=box.children;for(var j=0;j<bs.length;j++){bs[j].className='st'+(j===k?' on':j<k?' done':'');bs[j].setAttribute('aria-selected',j===k)}dt.textContent=S[k].t;dd.textContent=S[k].d;bar.style.width=((k+1)/S.length*100)+'%';type(S[k].c)}
+  function type(txt){clearInterval(tt);if(RM){dc.textContent=txt;return}var n=0;dc.textContent='';tt=setInterval(function(){n+=2;dc.textContent=txt.slice(0,n);if(n>=txt.length)clearInterval(tt)},18)}
+  function sched(){clearInterval(timer);timer=setInterval(function(){go((i+1)%S.length)},4200)}
+  pb.onclick=function(){playing=!playing;pb.textContent=playing?'pause':'play';if(playing)sched();else clearInterval(timer)};
+  $('next').onclick=function(){go((i+1)%S.length);if(playing)sched()};
+  pb.textContent=playing?'pause':'play';go(0);if(playing)sched();
+}
+
+[fx,city,evalGate,embed,nnDemo,descent,attn,rag].forEach(function(fn){try{fn()}catch(e){console.error(fn.name,e)}});
+requestAnimationFrame(loop);
+})();
+
+(function(){var box=document.getElementById('stk'),dot=document.getElementById('stkdot');if(!box||!dot)return;
+var rows=[].slice.call(box.querySelectorAll('.ly')),cur=0,hold=0,vis=false;
+function go(i){cur=i;rows.forEach(function(r,k){r.classList.toggle('on',k===i)});var r=rows[i];dot.style.transform='translateY('+(r.offsetTop+r.offsetHeight/2-8)+'px)'}
+rows.forEach(function(r,k){r.addEventListener('click',function(){hold=Date.now()+12000;go(k)})});
+if('IntersectionObserver' in window){new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(box)}else vis=true;
+go(0);window.addEventListener('resize',function(){go(cur)});
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){setInterval(function(){if(vis&&Date.now()>hold)go((cur+1)%rows.length)},2800)}})();
+</script>
+</body>
+</html>
