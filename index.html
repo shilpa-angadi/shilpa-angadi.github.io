@@ -71,18 +71,15 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
 .nums b{display:block;font:700 40px var(--display);letter-spacing:-.02em}
 .nums span{font:400 13px var(--mono);color:var(--mute)}
 @media (max-width:760px){.shade{background:linear-gradient(180deg,rgba(238,247,251,.94) 0%,rgba(238,247,251,.5) 65%,rgba(238,247,251,0) 100%)}.ov{align-items:flex-start;padding-top:36px}}
+.cityhero{height:auto;min-height:0;padding:80px 0 56px}.ov{position:static;display:block}.ov .txt{max-width:720px}
 </style>
 <section class="cityhero" id="top">
-  <div id="city" style="position:absolute;inset:0"></div>
-  <div class="shade"></div>
   <div class="ov"><div class="in"><div class="txt">
     <p class="eyebrow">Full-stack AI / LLM engineer · India · remote only · open to contract work</p>
     <h1>I build LLM systems that run in <em>production</em>.</h1>
-    <p class="lede">Retrieval pipelines, agents and forecasting models, shipped behind real apps. Behind this headline is my skill city: every tower is a skill, and its height shows years of use. Each district is one part of the stack. Hover a tower to read it.</p>
+    <p class="lede">Retrieval pipelines, agents and forecasting models, shipped behind real apps.</p>
     <div class="cta"><a class="btn main" href="https://github.com/shilpa-angadi">GitHub: shilpa-angadi</a><a class="btn" href="#projects">See the projects</a></div>
   </div></div></div>
-  <div class="legend"><div class="in" id="clegend"></div></div>
-  <div id="tip"></div>
 </section>
 <main class="wrap">
   <div class="nums">
@@ -150,6 +147,7 @@ section.s{padding:72px 0 8px}
 .std h3,.more h3{font-size:19px;margin:0 0 12px}
 .std ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 28px}
 .std li{color:var(--mute);font-size:16px}.std li b{color:var(--ink)}
+.sl{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin-left:18px;font:500 12px var(--mono);color:var(--mute)}.sl b{color:var(--accent)}.sl input{width:150px;accent-color:#2563eb}
 .seeall{font:500 14px var(--mono);color:var(--accent);text-decoration:none}.seeall:hover{text-decoration:underline}
 .mq2{font:400 13px/1.9 var(--mono);color:var(--mute);margin:0 0 10px}
 </style>
@@ -425,64 +423,7 @@ function fx(){
     function tick(){x.clearRect(0,0,W,Hh);ps=ps.filter(function(p){return p.l>0});ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.l-=.025;x.fillStyle='rgba('+p.c+','+(p.l*.7)+')';x.beginPath();x.arc(p.x,p.y,p.r*p.l+.3,0,6.283);x.fill()});if(ps.length)requestAnimationFrame(tick);else run=false}}
 }
 
-/* ---------- hero skill city ---------- */
-function city(){
-  var host=$('city');if(typeof THREE==='undefined'){return}
-  var r;try{r=new THREE.WebGLRenderer({antialias:true})}catch(e){return}
-  r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.setClearColor(0xeef7fb,1);host.appendChild(r.domElement);
-  var scene=new THREE.Scene();scene.fog=new THREE.Fog(0xeef7fb,34,64);
-  var cam=new THREE.PerspectiveCamera(40,1,.1,150);
-  var el=r.domElement,mx=0,my=0,tx=0,ty=0,hot=null,tip=$('tip'),ptr=null;
-  function size(){var w=host.clientWidth||600,h=host.clientHeight||500;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
-  size();new ResizeObserver(size).observe(host);
-  scene.add(new THREE.HemisphereLight(0xffffff,0xcfe3f0,.78));
-  var sun=new THREE.DirectionalLight(0xffffff,.62);sun.position.set(9,16,7);scene.add(sun);
-  var gnd=new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.MeshBasicMaterial({color:0xf6fbfd}));gnd.rotation.x=-Math.PI/2;gnd.position.y=-.02;scene.add(gnd);
-  var grid=new THREE.GridHelper(60,60,0xc9e0ec,0xdcebf3);grid.position.y=.01;scene.add(grid);
-  function winTex(base,win){var c=document.createElement('canvas');c.width=c.height=64;var g=c.getContext('2d');g.fillStyle=base;g.fillRect(0,0,64,64);
-    g.fillStyle=win;for(var a=0;a<2;a++)for(var b=0;b<2;b++){g.fillRect(6+a*32,9+b*32,20,12)}
-    g.fillStyle='rgba(255,255,255,.18)';g.fillRect(0,0,64,2);
-    var t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;if(r.capabilities&&r.capabilities.getMaxAnisotropy)t.anisotropy=Math.min(4,r.capabilities.getMaxAnisotropy());return t}
-  function tag(text,sub){var c=document.createElement('canvas');c.width=320;c.height=84;var g=c.getContext('2d');
-    g.fillStyle='rgba(255,255,255,.94)';g.strokeStyle='#c9e0ea';g.lineWidth=3;var x=4,y=6,w=312,h=72,rr=18;
-    g.beginPath();g.moveTo(x+rr,y);g.arcTo(x+w,y,x+w,y+h,rr);g.arcTo(x+w,y+h,x,y+h,rr);g.arcTo(x,y+h,x,y,rr);g.arcTo(x,y,x+w,y,rr);g.closePath();g.fill();g.stroke();
-    g.textAlign='center';g.fillStyle='#0f2038';g.font='600 30px sans-serif';g.fillText(text,160,44);g.fillStyle='#52667f';g.font='500 20px sans-serif';g.fillText(sub,160,68);
-    var m=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false});var s=new THREE.Sprite(m);s.scale.set(2.5,.66,1);return s}
-  var D=[
-   {n:'AI and LLM',c:0x2563eb,base:'#7aa6f6',win:'#eef4ff',plate:0xdbe8fd,at:[-6.2,-4],s:[['LLM apps',4],['RAG',4],['Agents',4],['NLP',5],['Machine learning',5],['Forecasting',6]]},
-   {n:'Data and backend',c:0x0ea5e9,base:'#86cff4',win:'#eefaff',plate:0xdaf1fb,at:[6.2,-4],s:[['Data and ML overall',12],['Python',6],['PostgreSQL',6],['Node.js',6],['Redis',6],['Data structures',5]]},
-   {n:'Frontend',c:0x14b8a6,base:'#77dccb',win:'#effffb',plate:0xd8f6ef,at:[-5.6,4.6],s:[['TypeScript',6],['React',6],['Next.js',6],['Tailwind',6],['Figma',6]]},
-   {n:'Delivery',c:0x10b981,base:'#8fe0a8',win:'#f0fff5',plate:0xdcf7e4,at:[5.6,4.6],s:[['Engineers led',8,'8 engineers on my team'],['Apps shipped',7,'7 apps on one shared system'],['Clients served',4,'4 client products']]},
-   {n:'Cloud',c:0x64748b,base:'#b9c9e6',win:'#f4f8ff',plate:0xe4ecf8,at:[0,.2],s:[['AWS',6],['GCP',6]]}];
-  var towers=[],lg=$('clegend'),SP=1.75;
-  D.forEach(function(d){var sp=document.createElement('span');sp.innerHTML='<span style="color:#'+('000000'+d.c.toString(16)).slice(-6)+'">●</span> '+d.n;lg.appendChild(sp);
-    var n=d.s.length,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),pw=cols*SP+.9,pd=rows*SP+.9;
-    var plate=new THREE.Mesh(new THREE.BoxGeometry(pw,.14,pd),new THREE.MeshLambertMaterial({color:d.plate}));plate.position.set(d.at[0],.07,d.at[1]);scene.add(plate);
-    var tex=winTex(d.base,d.win);
-    d.s.forEach(function(b,k){var col=k%cols,row=Math.floor(k/cols),x=d.at[0]+(col-(cols-1)/2)*SP,z=d.at[1]+(row-(rows-1)/2)*SP,h=b[1]*.62+.8;
-      var t=tex.clone();t.needsUpdate=true;t.repeat.set(2,Math.max(1,Math.round(h/.9)));
-      var side=new THREE.MeshLambertMaterial({map:t,color:0xffffff,emissive:0x000000}),top=new THREE.MeshLambertMaterial({color:new THREE.Color(d.base).offsetHSL(0,0,.08),emissive:0x000000});
-      var m=new THREE.Mesh(new THREE.BoxGeometry(1.15,1,1.15),[side,side,top,top,side,side]);m.scale.y=.001;m.position.set(x,.14,z);scene.add(m);
-      var lab=tag(b[0],b[2]||(b[1]+' years'));lab.visible=false;scene.add(lab);
-      var o={m:m,lab:lab,side:side,top:top,x:x,z:z,h:h,name:b[0],label:b[2]||('about '+b[1]+' years'),d:d.n,delay:.2+Math.random()*1.2,lift:0};
-      m.userData.o=o;towers.push(o)})});
-  var ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),meshes=towers.map(function(o){return o.m});
-  el.addEventListener('pointermove',function(e){var rc=el.getBoundingClientRect();ptr={x:e.clientX-rc.left,y:e.clientY-rc.top,w:rc.width,h:rc.height};tx=(ptr.x/rc.width-.5)*2;ty=(ptr.y/rc.height-.5)*2});
-  el.addEventListener('pointerdown',function(e){var rc=el.getBoundingClientRect();ptr={x:e.clientX-rc.left,y:e.clientY-rc.top,w:rc.width,h:rc.height}});
-  el.addEventListener('pointerleave',function(){ptr=null});
-  var em=new THREE.Color(0x2563eb);
-  reg(host,function(t){
-    towers.forEach(function(o){var q=RM?1:clamp((t-o.delay)/1.4,0,1),e=1-Math.pow(1-q,3),on=o===hot;o.lift+=((on?1:0)-o.lift)*.18;
-      var h=Math.max(.001,o.h*e)+o.lift*.35;o.m.scale.y=h;o.m.position.y=.14+h/2;
-      o.side.emissive.copy(em).multiplyScalar(o.lift*.22);o.top.emissive.copy(em).multiplyScalar(o.lift*.22);
-      o.lab.visible=e>.85;o.lab.position.set(o.x,.14+h+.62,o.z);o.lab.material.opacity=hot&&!on?.45:1});
-    mx+=(tx-mx)*.04;my+=(ty-my)*.04;var ang=(RM?0:t*.04)+mx*.5+.35;
-    cam.position.set(Math.sin(ang)*21,11+my*2.2,Math.cos(ang)*21);cam.lookAt(0,1.8,0);
-    hot=null;tip.style.opacity=0;
-    if(ptr){ndc.set(ptr.x/ptr.w*2-1,-(ptr.y/ptr.h)*2+1);ray.setFromCamera(ndc,cam);var h=ray.intersectObjects(meshes,false);if(h.length){hot=h[0].object.userData.o;tip.innerHTML=hot.name+'<small>'+hot.label+' · '+hot.d+'</small>';tip.style.left=ptr.x+'px';tip.style.top=ptr.y+'px';tip.style.opacity=1}}
-    r.render(scene,cam)});
-}
-
+/* ---------- hero skill sheet ---------- */
 /* ---------- eval gate ---------- */
 function evalGate(){
   var S={c:400,k:12,r:0,m:0},BASE={c:400,k:6,r:0,m:0};
@@ -683,7 +624,7 @@ function rag(){
   pb.textContent=playing?'pause':'play';go(0);if(playing)sched();
 }
 
-[fx,city,evalGate,embed,nnDemo,descent,attn,rag].forEach(function(fn){try{fn()}catch(e){console.error(fn.name,e)}});
+[fx,evalGate,embed,nnDemo,descent,attn,rag].forEach(function(fn){try{fn()}catch(e){console.error(fn.name,e)}});
 requestAnimationFrame(loop);
 })();
 
