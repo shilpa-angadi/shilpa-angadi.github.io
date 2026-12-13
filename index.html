@@ -31,7 +31,6 @@ body::before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none
 .head.in::after,.head:not(.rv)::after{width:90px}
 .chip{transition:transform .15s,background .2s,border-color .2s}.chip:hover{transform:translateY(-2px) scale(1.04)}.chip:active{transform:scale(.96)}
 .btn{transition:transform .15s,box-shadow .2s}.btn:hover{box-shadow:0 8px 20px rgba(29,78,216,.25)}
-#spk{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
 .fcard,.card{will-change:transform}
 </style>
 <style>
@@ -419,11 +418,7 @@ function fx(){
   if(matchMedia('(hover:hover)').matches){[].slice.call(document.querySelectorAll('.fcard,.card')).forEach(function(c){
     c.addEventListener('pointermove',function(e){var rc=c.getBoundingClientRect(),px=(e.clientX-rc.left)/rc.width-.5,py=(e.clientY-rc.top)/rc.height-.5;c.style.transitionDelay='0ms';c.style.transform='perspective(700px) rotateX('+(-py*7)+'deg) rotateY('+(px*7)+'deg) translateY(-3px)'});
     c.addEventListener('pointerleave',function(){c.style.transform=''})});
-    /* sparkle trail */
-    var cv=document.createElement('canvas');cv.id='spk';document.body.appendChild(cv);var x=cv.getContext('2d'),ps=[],run=false,W=0,Hh=0;
-    function rs(){W=cv.width=innerWidth;Hh=cv.height=innerHeight}rs();addEventListener('resize',rs);
-    addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;for(var i=0;i<2;i++)ps.push({x:e.clientX,y:e.clientY,vx:(Math.random()-.5)*1.4,vy:(Math.random()-.5)*1.4-.3,l:1,r:1.5+Math.random()*2.5,c:Math.random()<.5?'37,99,235':'16,185,129'});if(!run){run=true;requestAnimationFrame(tick)}});
-    function tick(){x.clearRect(0,0,W,Hh);ps=ps.filter(function(p){return p.l>0});ps.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.l-=.025;x.fillStyle='rgba('+p.c+','+(p.l*.7)+')';x.beginPath();x.arc(p.x,p.y,p.r*p.l+.3,0,6.283);x.fill()});if(ps.length)requestAnimationFrame(tick);else run=false}}
+  }
 }
 
 /* ---------- hero skill sheet ---------- */
