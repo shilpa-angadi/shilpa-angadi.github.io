@@ -144,8 +144,12 @@ section.s{padding:72px 0 8px}
 .fcard .soon{font:500 12px var(--mono);color:var(--mute)}
 .std,.more{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:20px 22px;background:var(--card)}
 .std h3,.more h3{font-size:19px;margin:0 0 12px}
-.std ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 28px}
+.std ul,.more ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px 28px}
 .std li{color:var(--mute);font-size:16px}.std li b{color:var(--ink)}
+.more ul{gap:14px 28px}
+.more li{color:var(--mute);font-size:15px;line-height:1.5}
+.more li b a{color:var(--ink)}
+.more li .r{display:block;margin-top:2px;font:400 13px var(--mono);color:var(--ink)}
 .sl{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;margin-left:18px;font:500 12px var(--mono);color:var(--mute)}.sl b{color:var(--accent)}.sl input{width:150px;accent-color:#2563eb}
 .seeall{font:500 14px var(--mono);color:var(--accent);text-decoration:none}.seeall:hover{text-decoration:underline}
 .mq2{font:400 13px/1.9 var(--mono);color:var(--mute);margin:0 0 10px}
@@ -176,7 +180,20 @@ section.s{padding:72px 0 8px}
   </div>
   <div class="more">
     <h3>More projects</h3>
-    <p class="mq2"><a href="https://github.com/shilpa-angadi/rag-api-aws">rag-api-aws</a> · <a href="https://github.com/shilpa-angadi/web-agent-playwright">web-agent-playwright</a> · <a href="https://github.com/shilpa-angadi/invoice-to-ledger">invoice-to-ledger</a> · <a href="https://github.com/shilpa-angadi/support-agent">support-agent</a> · <a href="https://github.com/shilpa-angadi/pr-review-bot">pr-review-bot</a> · <a href="https://github.com/shilpa-angadi/ci-fix-agent">ci-fix-agent</a> · <a href="https://github.com/shilpa-angadi/voice-booking-agent">voice-booking-agent</a> · <a href="https://github.com/shilpa-angadi/lead-research-agent">lead-research-agent</a> ·<a href="https://github.com/shilpa-angadi/price-watch">price-watch</a> ·<a href="https://github.com/shilpa-angadi/meeting-to-tasks">meeting-to-tasks</a> · <a href="https://github.com/shilpa-angadi/workflow-builder">workflow-builder</a></p>
+    <p class="mq2">Smaller keyless builds, each with a held-out or labelled set and a measured result.</p>
+    <ul>
+      <li><b><a href="https://github.com/shilpa-angadi/rag-api-aws">rag-api-aws</a></b> Serverless RAG retrieval API, FastAPI plus an AWS Lambda/SAM handler whose infra is validated in CI, not deployed. <span class="r">recall@3 0.833, MRR 0.859</span></li>
+      <li><b><a href="https://github.com/shilpa-angadi/web-agent-playwright">web-agent-playwright</a></b> Rule-driven Playwright browser agent run against a bundled local site. <span class="r">13 of 13 held-out tasks</span></li>
+      <li><b><a href="https://github.com/shilpa-angadi/invoice-to-ledger">invoice-to-ledger</a></b> Parses invoices into balanced double-entry postings and abstains on layouts it does not know. <span class="r">extraction 1.000 (45/45), 0 false positives</span></li>
+      <li><b><a href="https://github.com/shilpa-angadi/support-agent">support-agent</a></b> Routes a support ticket to an intent and KB article and drafts a templated reply. <span class="r">routing accuracy 0.909 (10/11)</span></li>
+      <li><b><a href="https://github.com/shilpa-angadi/pr-review-bot">pr-review-bot</a></b> Flags common issues on the added lines of a unified diff. <span class="r">precision 1.000, 0 false positives</span></li>
+      <li><b><a href="https://github.com/shilpa-angadi/ci-fix-agent">ci-fix-agent</a></b> Classifies a failing CI log to a root cause and suggests a fix. <span class="r">accuracy 0.923 (12/13)</span></li>
+      <li><b><a href="https://github.com/shilpa-angadi/voice-booking-agent">voice-booking-agent</a></b> Fills reservation slots (party size, day, 24-hour time) from a request. <span class="r">slot accuracy 0.967 (29/30)</span></li>
+      <li><b><a href="https://github.com/shilpa-angadi/lead-research-agent">lead-research-agent</a></b> Extracts a structured company profile from an about-page, None when absent. <span class="r">field accuracy 0.967 (29/30)</span></li>
+      <li><b><a href="https://github.com/shilpa-angadi/price-watch">price-watch</a></b> Edge-triggered price-drop monitor (below-target and drop-from-peak), deduplicated. <span class="r">precision and recall 1.000 (synthetic)</span></li>
+      <li><b><a href="https://github.com/shilpa-angadi/meeting-to-tasks">meeting-to-tasks</a></b> Turns meeting notes into action items with owner, task and due date. <span class="r">F1 0.929, precision 1.000</span></li>
+      <li><b><a href="https://github.com/shilpa-angadi/workflow-builder">workflow-builder</a></b> Parses a natural-language rule into a trigger plus an ordered action list. <span class="r">exact-match 0.900 (9/10)</span></li>
+    </ul>
     <p class="sub" style="margin:0 0 12px">Public or synthetic data only. Each one is added to GitHub as soon as it is finished.</p>
     <p style="margin:0"><a class="seeall" href="https://github.com/shilpa-angadi?tab=repositories">See all repositories on GitHub →</a></p>
   </div>
